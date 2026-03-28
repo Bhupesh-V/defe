@@ -29,8 +29,8 @@ class feed:
 
         return data
 
-    def news(self):
-        data = feedcore.news_feed(self.show_progress)
+    def news(self, limit=None): # from issue #32, only one positional argument here which is "self". We can define a new limit param
+        data = feedcore.news_feed(self.show_progress, limit=limit) # this limit param is then passed to the "news_feed" funtion which then uses the value to enforce a limit
 
         return data
 

@@ -72,18 +72,23 @@ def newsletters_feeds(show_progress=False, workers=30):
     return result
 
 
-def news_feed(show_progress=False, workers=20):
+def news_feed(show_progress=False, workers=20, limit=None):
     result = fetcher("news", False, show_progress, workers)
+    try:
+      if limit and limit > 0: # running 2 checks here to ensure limit is not None and is > 0
+        feed_result = list(itertools.islice(itertools.chain.from_iterable(result), limit))
+      else:
+        feed_result = [i for i in itertools.chain.from_iterable(result)]
+        random.shuffle(feed_result)
 
-    feed_result = [i for i in itertools.chain.from_iterable(result)]
-
-    random.shuffle(feed_result)
-
-    for f in feed_result:
-        f["feeder_site"] = get_domain(f["link"])
-
-    return feed_result
-
+        for f in feed_result:
+          f["feeder_site"] = get_domain(f["link"])
+          return feed_result
+          # return len(feed_result) On average, the function returns 57 news objects.
+          
+    except Exception as e:
+      return e 
+      
 
 def feed(feeder_site_url):
     # feed for a single feeder source
