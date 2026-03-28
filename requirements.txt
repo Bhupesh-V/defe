@@ -1,4 +1,3 @@
-feedparser==5.2.1
 Flask==2.1.0
 gunicorn
 colorama
@@ -7,3 +6,4 @@ python-dotenv
 tqdm
 python-vlc
 Werkzeug==2.2.2
+feedparser
